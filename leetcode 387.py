@@ -1,8 +1,13 @@
 
 class Solution(object):
     def firstUniqChar(self, s):
+        freq = {}
+
         for ch in s:
-            if s.count(ch) == 1:
-                return s.index(ch)
+            freq[ch] = freq.get(ch, 0) + 1
+
+        for i in range(len(s)):
+            if freq[s[i]] == 1:
+                return i
 
         return -1
